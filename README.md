@@ -1,10 +1,3 @@
-Sì, il README è una buona base per GitHub. I dati principali coincidono con la tesi: **59 partecipanti** (29 con ASD e 30 a sviluppo tipico) e, per la BiLSTM, **92% di accuracy, 0,96 di AUC e 0,94 di recall per la classe ASD**.
-
-Cambierei soprattutto come presenti i risultati. La tesi descrive una validazione con **split stratificato 80/20 a livello di sequenze** e non documenta una separazione per partecipante. Quindi il 92% va presentato come **accuracy sul set di validazione**, senza estenderlo a nuovi pazienti. Sostituirei anche *“significantly outperformed”* con il confronto diretto delle metriche: la tesi riporta valori più alti per la BiLSTM, ma non un test di significatività statistica.
-
-Questa è la versione che userei. Ho lasciato fuori l’istruzione sulla cartella `data/` perché il percorso effettivo dipende da come il notebook carica i CSV.
-
-```markdown
 # Eye Tracking and Deep Learning for ASD Classification
 
 This repository contains the code and documentation for my bachelor's
@@ -52,4 +45,3 @@ sequence level. Performance on unseen participants remains to be established.
 ## Thesis
 
 [Read the full thesis in Italian (PDF)](./docs/Tesi_Galetta_Aaron_GitHub.pdf)
-```
