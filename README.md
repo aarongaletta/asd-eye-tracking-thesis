@@ -1,29 +1,55 @@
-#  Eye-Tracking & Deep Learning for ASD Detection
+Sì, il README è una buona base per GitHub. I dati principali coincidono con la tesi: **59 partecipanti** (29 con ASD e 30 a sviluppo tipico) e, per la BiLSTM, **92% di accuracy, 0,96 di AUC e 0,94 di recall per la classe ASD**.
 
-This repository contains the code and documentation for my Bachelor's Degree Thesis in Medical Systems Engineering: **"Artificial Intelligence to support the diagnosis of Autism Spectrum Disorder"**.
+Cambierei soprattutto come presenti i risultati. La tesi descrive una validazione con **split stratificato 80/20 a livello di sequenze** e non documenta una separazione per partecipante. Quindi il 92% va presentato come **accuracy sul set di validazione**, senza estenderlo a nuovi pazienti. Sostituirei anche *“significantly outperformed”* con il confronto diretto delle metriche: la tesi riporta valori più alti per la BiLSTM, ma non un test di significatività statistica.
 
-##  Project Overview
-The diagnosis of Autism Spectrum Disorder (ASD) is a complex process that relies heavily on clinical observation. This project aims to provide a quantitative, data-driven support tool by applying Deep Learning techniques to eye-tracking data. 
+Questa è la versione che userei. Ho lasciato fuori l’istruzione sulla cartella `data/` perché il percorso effettivo dipende da come il notebook carica i CSV.
 
-By analyzing the visual trajectories of pediatric patients (ASD vs. Typically Developing), a **Bidirectional Long Short-Term Memory (BiLSTM)** network was developed to classify and detect subtle differences in visual behavior.
+```markdown
+# Eye Tracking and Deep Learning for ASD Classification
 
-##  Dataset
-The dataset used in this study consists of eye-tracking recordings from 59 pediatric patients (29 with ASD and 30 neurotypical). 
-* The original dataset is publicly available on Kaggle: [Eye-Tracking Dataset to Support ASD Research](https://www.kaggle.com/datasets/imtkaggleteam/eye-tracking-autism).
-* **Note:** To run the notebook locally, download the Kaggle dataset and place the CSV files inside a `data/` folder in the root directory.
+This repository contains the code and documentation for my bachelor's
+thesis in Medical Systems Engineering at Politecnico di Bari,
+*Artificial Intelligence to Support the Diagnosis of Autism Spectrum Disorder*.
 
-##  Tech Stack
-* **Language:** Python
-* **Data Processing:** Pandas, NumPy, scikit-learn (StandardScaler, LabelEncoder)
-* **Deep Learning Framework:** TensorFlow / Keras
-* **Model Architecture:** BiLSTM (Bidirectional LSTM) with Dropout and Batch Normalization.
+## Project Overview
 
-##  Results
-The BiLSTM model significantly outperformed the preliminary Multi-Layer Perceptron (MLP) baseline, achieving excellent balance between sensitivity and specificity:
-* **Accuracy:** 92%
-* **AUC (Area Under the ROC Curve):** 0.96
-* **Recall (ASD Class):** 0.94
+This project explores whether eye-tracking data can help distinguish
+participants with autism spectrum disorder (ASD) from typically developing
+(TD) participants. An initial multilayer perceptron (MLP) served as the
+baseline. The final model, a bidirectional LSTM (BiLSTM), used overlapping
+windows of 10 consecutive eye-tracking observations to capture temporal
+patterns.
 
-##  Full Thesis Documentation
-The complete theoretical background, methodology, and detailed discussion of the results are available in the full thesis document (in Italian):
-* 📂 [Read the Full Thesis (PDF)](./docs/Tesi_Galetta_Aaron.pdf)
+## Dataset
+
+The study used eye-tracking recordings from 59 participants: 29 with ASD
+and 30 with typical development.
+
+[Eye-Tracking Dataset to Support ASD Research on Kaggle](https://www.kaggle.com/datasets/imtkaggleteam/eye-tracking-autism)
+
+## Methods
+
+- **Preprocessing:** feature standardization, label encoding, and temporal
+  windowing.
+- **Model:** BiLSTM with dropout and batch normalization, trained with
+  class weights.
+- **Tools:** Python, Pandas, NumPy, scikit-learn, and TensorFlow/Keras.
+
+## Results
+
+| Metric | MLP baseline | BiLSTM |
+| --- | ---: | ---: |
+| Accuracy | 88% | 92% |
+| ROC AUC | 0.90 | 0.96 |
+| Recall (ASD class) | 0.86 | 0.94 |
+| Recall (TD class) | 0.90 | 0.90 |
+
+The BiLSTM achieved higher accuracy, ROC AUC, and ASD recall, while
+TD recall was unchanged. These are validation results from a single
+dataset. The BiLSTM evaluation used a stratified 80/20 split at the
+sequence level. Performance on unseen participants remains to be established.
+
+## Thesis
+
+[Read the full thesis in Italian (PDF)](./docs/Tesi_Galetta_Aaron_GitHub.pdf)
+```
